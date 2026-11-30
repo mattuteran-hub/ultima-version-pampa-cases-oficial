@@ -239,9 +239,11 @@ export function CaseArtworkMockup({ design, size = 'card' }: CaseArtworkMockupPr
           alt={`Funda para iPhone ${design.name} de Pampa Cases`}
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
-          className={`h-full w-auto max-w-full object-contain drop-shadow-[0_18px_28px_rgba(28,31,34,0.14)] transition-transform duration-300 ${
-            size === 'card' ? 'group-hover:scale-[1.03]' : ''
-          }`}
+          className={`h-full w-auto max-w-full object-contain transition-transform duration-300 ${
+            design.hasOpaqueBg
+              ? 'mix-blend-multiply'
+              : 'drop-shadow-[0_18px_28px_rgba(28,31,34,0.14)]'
+          } ${size === 'card' ? 'group-hover:scale-[1.03]' : ''}`}
         />
       </div>
     );

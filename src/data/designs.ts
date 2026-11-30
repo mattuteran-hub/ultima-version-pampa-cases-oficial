@@ -14,6 +14,7 @@ export interface CaseDesign {
   finish: string;
   description: string;
   imageSrc?: string;
+  hasOpaqueBg?: boolean;
   artworkKey?: SampleArtworkKey;
   isSample?: boolean;
 }
@@ -27,17 +28,41 @@ export const CASE_DESIGNS: CaseDesign[] = [
     description:
       'Franjas celeste y blanco cálido con el Sol de Mayo en relieve dorado. Nuestro diseño insignia.',
     imageSrc: '/assets/aistudio/Funda_de_celular_con_bandera_argentina_e5455104.png',
+    hasOpaqueBg: false,
     isSample: false,
   },
   {
-    id: 'horizonte-pampeano',
-    name: 'Horizonte Pampeano',
+    id: 'ondas-del-sol',
+    name: 'Ondas del Sol',
     collection: 'Paisaje',
-    finish: 'Mate suave al tacto · Muestra',
+    finish: 'Mate suave al tacto',
     description:
-      'Curvas orgánicas inspiradas en nuestro emblema: cielo celeste, llanura abierta y trazo en dorado suave.',
-    artworkKey: 'horizonte-pampeano',
-    isSample: true,
+      'Base blanco cálido con ondas celestes, filetes dorados sutiles y el Sol de Mayo en el borde inferior.',
+    imageSrc: '/assets/aistudio/Funda_de_celular_con_ondas_y_sol_b99a07ae.png',
+    hasOpaqueBg: true,
+    isSample: false,
+  },
+  {
+    id: 'sol-nocturno-dorado',
+    name: 'Sol Nocturno Dorado',
+    collection: 'Identidad',
+    finish: 'Negro mate aterciopelado',
+    description:
+      'Fondo negro mate profundo con trazos curvos finos y el Sol de Mayo protagonista en dorado suave.',
+    imageSrc: '/assets/aistudio/Funda_Negra_con_Sol_Dorado_01750233.png',
+    hasOpaqueBg: true,
+    isSample: false,
+  },
+  {
+    id: 'cielo-austral',
+    name: 'Cielo Austral',
+    collection: 'Paisaje',
+    finish: 'Negro mate con detalles celeste y oro',
+    description:
+      'Composición nocturna con cintas celestes y doradas, destellos estelares y el Sol de Mayo en trazo fino.',
+    imageSrc: '/assets/aistudio/Funda_negra_con_sol_y_estrellas_dado_0eb2639f.png',
+    hasOpaqueBg: true,
+    isSample: false,
   },
   {
     id: 'ritual-mate',
@@ -57,26 +82,6 @@ export const CASE_DESIGNS: CaseDesign[] = [
     description:
       'Geometría urbana inspirada en cúpulas, balcones clásicos y la estética porteña contemporánea.',
     artworkKey: 'avenida-porteña',
-    isSample: true,
-  },
-  {
-    id: 'cerro-sur',
-    name: 'Relieve Austral',
-    collection: 'Paisaje',
-    finish: 'Textura suave · Muestra',
-    description:
-      'Líneas topográficas que evocan la cordillera y el viento del sur sobre fondo blanco cálido.',
-    artworkKey: 'cerro-sur',
-    isSample: true,
-  },
-  {
-    id: 'solsticio-dorado',
-    name: 'Estampa Dorada',
-    collection: 'Identidad',
-    finish: 'Edición sobria · Muestra',
-    description:
-      'Composición limpia y atemporal con acentos dorados sutiles pensada para el uso diario.',
-    artworkKey: 'solsticio-dorado',
     isSample: true,
   },
 ];
