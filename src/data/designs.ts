@@ -7,6 +7,8 @@ export type SampleArtworkKey =
   | 'cerro-sur'
   | 'solsticio-dorado';
 
+export type ImageBgStyle = 'transparent' | 'white-studio' | 'dark-studio';
+
 export interface CaseDesign {
   id: string;
   name: string;
@@ -14,7 +16,7 @@ export interface CaseDesign {
   finish: string;
   description: string;
   imageSrc?: string;
-  hasOpaqueBg?: boolean;
+  bgStyle?: ImageBgStyle;
   artworkKey?: SampleArtworkKey;
   isSample?: boolean;
 }
@@ -28,7 +30,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
     description:
       'Franjas celeste y blanco cálido con el Sol de Mayo en relieve dorado. Nuestro diseño insignia.',
     imageSrc: '/assets/aistudio/Funda_de_celular_con_bandera_argentina_e5455104.png',
-    hasOpaqueBg: false,
+    bgStyle: 'transparent',
     isSample: false,
   },
   {
@@ -39,7 +41,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
     description:
       'Base blanco cálido con ondas celestes, filetes dorados sutiles y el Sol de Mayo en el borde inferior.',
     imageSrc: '/assets/aistudio/Funda_de_celular_con_ondas_y_sol_b99a07ae.png',
-    hasOpaqueBg: true,
+    bgStyle: 'white-studio',
     isSample: false,
   },
   {
@@ -50,7 +52,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
     description:
       'Fondo negro mate profundo con trazos curvos finos y el Sol de Mayo protagonista en dorado suave.',
     imageSrc: '/assets/aistudio/Funda_Negra_con_Sol_Dorado_01750233.png',
-    hasOpaqueBg: true,
+    bgStyle: 'white-studio',
     isSample: false,
   },
   {
@@ -61,28 +63,52 @@ export const CASE_DESIGNS: CaseDesign[] = [
     description:
       'Composición nocturna con cintas celestes y doradas, destellos estelares y el Sol de Mayo en trazo fino.',
     imageSrc: '/assets/aistudio/Funda_negra_con_sol_y_estrellas_dado_0eb2639f.png',
-    hasOpaqueBg: true,
+    bgStyle: 'white-studio',
     isSample: false,
   },
   {
-    id: 'ritual-mate',
-    name: 'Ritual de Sobremesa',
+    id: 'mapa-fileteado-blanco',
+    name: 'Mapa Fileteado Blanco',
     collection: 'Cultura',
-    finish: 'Acabado satinado · Muestra',
+    finish: 'Blanco mate con trazo dorado',
     description:
-      'Ilustración minimalista en línea fina que celebra la ronda de mate y los momentos cotidianos.',
-    artworkKey: 'ritual-mate',
-    isSample: true,
+      'Silueta argentina con el Sol de Mayo, tres estrellas en lo alto y marco ornamental de fileteado en dorado.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_2a0nvk2a0nvk2a0n_ce28b9f7.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
   },
   {
-    id: 'avenida-portena',
-    name: 'Trazos de Buenos Aires',
+    id: 'mapa-fileteado-negro',
+    name: 'Mapa Fileteado Negro',
     collection: 'Cultura',
-    finish: 'Mate arquitectónico · Muestra',
+    finish: 'Negro mate con trazo dorado',
     description:
-      'Geometría urbana inspirada en cúpulas, balcones clásicos y la estética porteña contemporánea.',
-    artworkKey: 'avenida-porteña',
-    isSample: true,
+      'Edición nocturna con mapa argentino, Sol de Mayo central, tres estrellas y fileteado porteño dorado.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_5wa9v95wa9v95wa9_62029b70.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'mate-y-franjas',
+    name: 'Mate & Franjas',
+    collection: 'Cultura',
+    finish: 'Negro mate con franjas celestes',
+    description:
+      'Ilustración lineal de mate y bombilla en dorado sobre base oscura, enmarcada por franjas celestes y blancas.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_a35lgia35lgia35l_ef787f5e.jpg',
+    bgStyle: 'dark-studio',
+    isSample: false,
+  },
+  {
+    id: 'franja-central-sol',
+    name: 'Franja Central & Sol',
+    collection: 'Identidad',
+    finish: 'Negro mate minimalista',
+    description:
+      'Diseño limpio y sobrio con banda vertical celeste y blanca y el Sol de Mayo dorado en la base.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_36sj5f36sj5f36sj_266d3ea9.jpg',
+    bgStyle: 'dark-studio',
+    isSample: false,
   },
 ];
 

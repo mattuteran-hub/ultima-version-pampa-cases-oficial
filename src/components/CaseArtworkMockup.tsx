@@ -232,17 +232,26 @@ export function CaseArtworkMockup({ design, size = 'card' }: CaseArtworkMockupPr
   const [imageError, setImageError] = useState(false);
 
   if (design.imageSrc && !imageError) {
+    const isDarkStudio = design.bgStyle === 'dark-studio';
+    const isWhiteStudio = design.bgStyle === 'white-studio';
+
     return (
-      <div className="relative flex h-full w-full items-center justify-center p-4 sm:p-6">
+      <div
+        className={`relative flex h-full w-full items-center justify-center p-4 sm:p-6 ${
+          isDarkStudio ? 'bg-[#000000]' : 'bg-[#EFEAE0]/65'
+        }`}
+      >
         <img
           src={design.imageSrc}
           alt={`Funda para iPhone ${design.name} de Pampa Cases`}
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
           className={`h-full w-auto max-w-full object-contain transition-transform duration-300 ${
-            design.hasOpaqueBg
+            isWhiteStudio
               ? 'mix-blend-multiply'
-              : 'drop-shadow-[0_18px_28px_rgba(28,31,34,0.14)]'
+              : isDarkStudio
+                ? ''
+                : 'drop-shadow-[0_18px_28px_rgba(28,31,34,0.14)]'
           } ${size === 'card' ? 'group-hover:scale-[1.03]' : ''}`}
         />
       </div>

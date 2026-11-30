@@ -75,14 +75,14 @@ export function CatalogSection({ onSelectDesignForInquiry }: CatalogSectionProps
         </div>
 
         {/* Product Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {visibleDesigns.map((design) => (
             <article
               key={design.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#1C1F22]/10 bg-[#FAF8F4] transition-transform duration-200 hover:-translate-y-0.5"
             >
               {/* Visual Showcase Frame */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-[#1C1F22]/8 bg-[#EFEAE0]/65">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-[#1C1F22]/8">
                 <CaseArtworkMockup design={design} size="card" />
 
                 <button
@@ -97,15 +97,15 @@ export function CatalogSection({ onSelectDesignForInquiry }: CatalogSectionProps
               </div>
 
               {/* Card Body — Clean Unboxed Metadata + Title + Description */}
-              <div className="flex flex-1 flex-col justify-between p-6">
+              <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-[#555B61]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#555B61]">
                     <span className="font-medium text-[#9E7C3B]">{design.collection}</span>
                     <span aria-hidden="true">·</span>
                     <span>{design.finish}</span>
                   </div>
 
-                  <h3 className="mt-2 font-display text-xl font-medium text-[#1C1F22]">
+                  <h3 className="mt-2 font-display text-lg font-medium text-[#1C1F22]">
                     {design.name}
                   </h3>
 
@@ -152,7 +152,7 @@ export function CatalogSection({ onSelectDesignForInquiry }: CatalogSectionProps
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex aspect-[4/4.5] items-center justify-center bg-[#EFEAE0]/75 p-6 md:col-span-6 md:aspect-auto">
+            <div className="flex aspect-[4/4.5] items-center justify-center overflow-hidden md:col-span-6 md:aspect-auto">
               <CaseArtworkMockup design={inspectedDesign} size="modal" />
             </div>
 
