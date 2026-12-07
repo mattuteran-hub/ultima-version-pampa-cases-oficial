@@ -95,8 +95,8 @@ export const CASE_DESIGNS: CaseDesign[] = [
     finish: 'Negro mate con franjas celestes',
     description:
       'Ilustración lineal de mate y bombilla en dorado sobre base oscura, enmarcada por franjas celestes y blancas.',
-    imageSrc: '/assets/aistudio/Gemini_Generated_Image_a35lgia35lgia35l_ef787f5e.jpg',
-    bgStyle: 'dark-studio',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_xlcvtnxlcvtnxlcv_f08a31f1.jpg',
+    bgStyle: 'white-studio',
     isSample: false,
   },
   {
@@ -106,8 +106,8 @@ export const CASE_DESIGNS: CaseDesign[] = [
     finish: 'Negro mate minimalista',
     description:
       'Diseño limpio y sobrio con banda vertical celeste y blanca y el Sol de Mayo dorado en la base.',
-    imageSrc: '/assets/aistudio/Gemini_Generated_Image_36sj5f36sj5f36sj_266d3ea9.jpg',
-    bgStyle: 'dark-studio',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_jjbh2ojjbh2ojjbh_6a52c992.jpg',
+    bgStyle: 'white-studio',
     isSample: false,
   },
 ];
