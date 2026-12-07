@@ -110,6 +110,50 @@ export const CASE_DESIGNS: CaseDesign[] = [
     bgStyle: 'white-studio',
     isSample: false,
   },
+  {
+    id: 'medialunas-celeste',
+    name: 'Medialunas Celeste',
+    collection: 'Cultura',
+    finish: 'Celeste mate con trazo blanco',
+    description:
+      'Ilustración lineal de medialunas argentinas en blanco sobre base celeste mate suave al tacto.',
+    imageSrc: '/assets/aistudio/Funda_Celeste_con_Croissants_Blancos_99e6f5ff.png',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'medialunas-dorado',
+    name: 'Medialunas Dorado',
+    collection: 'Cultura',
+    finish: 'Negro mate con trazo dorado',
+    description:
+      'Estampa continua de medialunas en línea fina dorada sobre fondo negro mate aterciopelado.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_za25h2za25h2za25_a6b5ff3b.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'yaguarete-dorado',
+    name: 'Yaguareté Dorado',
+    collection: 'Paisaje',
+    finish: 'Dorado suave con trazo blanco',
+    description:
+      'Ilustración orgánica de fauna autóctona en blanco cálido sobre acabado dorado mate satinado.',
+    imageSrc: '/assets/aistudio/Funda_Dorada_con_Gran_Felino_Blanco_e3258fdd.png',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'yaguarete-negro',
+    name: 'Yaguareté Negro',
+    collection: 'Paisaje',
+    finish: 'Negro mate con trazo dorado',
+    description:
+      'Silueta felina inspirada en la fauna del norte argentino, estampada en dorado sobre negro mate.',
+    imageSrc: '/assets/aistudio/Funda_negra_con_leopardo_dorado_28a9eb4c.png',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
 ];
 
 export const DESIGN_CATEGORIES: DesignCategory[] = [
