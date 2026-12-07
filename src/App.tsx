@@ -25,6 +25,19 @@ export default function App() {
       <main>
         <Hero />
         <IntroStrip />
+        <section
+          aria-label="Colección Pampa Cases"
+          className="border-b border-[#1C1F22]/8 bg-[#F7F4EE] py-8 sm:py-10 lg:py-12"
+        >
+          <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
+            <img
+              src="/assets/aistudio/Gemini_Generated_Image_pkrixbpkrixbpkri_031de56c.jpg"
+              alt="Colección de fundas para iPhone Pampa Cases sobre cemento"
+              referrerPolicy="no-referrer"
+              className="block h-auto w-full rounded-2xl object-contain"
+            />
+          </div>
+        </section>
         <CatalogSection onSelectDesignForInquiry={setSelectedDesignName} />
         <IdentitySection />
         <BenefitsSection />
