@@ -8,6 +8,34 @@ interface ContactSectionProps {
   onSelectedDesignChange: (name: string) => void;
 }
 
+const IPHONE_MODELS = [
+  'iPhone 13',
+  'iPhone 13 Mini',
+  'iPhone 13 Pro',
+  'iPhone 13 Pro Max',
+  'iPhone 14',
+  'iPhone 14 Plus',
+  'iPhone 14 Pro',
+  'iPhone 14 Pro Max',
+  'iPhone 15',
+  'iPhone 15 Plus',
+  'iPhone 15 Pro',
+  'iPhone 15 Pro Max',
+  'iPhone 16',
+  'iPhone 16 Plus',
+  'iPhone 16 Pro',
+  'iPhone 16 Pro Max',
+  'iPhone 16e',
+  'iPhone 17',
+  'iPhone 17 Plus',
+  'iPhone 17 Pro',
+  'iPhone 17 Pro Max',
+  'iPhone Air (Próximamente Disponible)',
+  'iPhone 18 Pro (Próximamente Disponible)',
+  'iPhone 18 Pro Max (Próximamente Disponible)',
+  'iPhone Duo (Próximamente Disponible)',
+] as const;
+
 export function ContactSection({
   selectedDesignName,
   onSelectedDesignChange,
@@ -100,19 +128,24 @@ export function ContactSection({
 
               <div>
                 <label
-                  htmlFor="iphone-model-input"
+                  htmlFor="iphone-model-select"
                   className="block text-xs font-semibold tracking-wide text-[#1C1F22]"
                 >
                   Modelo de tu iPhone (opcional)
                 </label>
-                <input
-                  id="iphone-model-input"
-                  type="text"
+                <select
+                  id="iphone-model-select"
                   value={iphoneModel}
                   onChange={(e) => setIphoneModel(e.target.value)}
-                  placeholder="Escribí tu modelo para confirmar stock"
-                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1C1F22]/15 bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#1C1F22] placeholder:text-[#555B61]/70 focus:border-[#8EC9E8] focus:outline-none focus:ring-2 focus:ring-[#8EC9E8]/50"
-                />
+                  className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1C1F22]/15 bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#1C1F22] focus:border-[#8EC9E8] focus:outline-none focus:ring-2 focus:ring-[#8EC9E8]/50"
+                >
+                  <option value="">Seleccioná tu modelo (opcional)</option>
+                  {IPHONE_MODELS.map((model) => (
+                    <option key={model} value={model}>
+                      {model}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <label className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg border border-[#1C1F22]/8 bg-[#F7F4EE]/70 px-3.5 py-2.5 text-sm text-[#1C1F22]">
