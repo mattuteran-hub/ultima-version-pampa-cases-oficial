@@ -42,6 +42,9 @@ export function ContactSection({
 }: ContactSectionProps) {
   const [iphoneModel, setIphoneModel] = useState('');
   const [twoUnitsPromo, setTwoUnitsPromo] = useState(false);
+  const [secondDesignName, setSecondDesignName] = useState(
+    CASE_DESIGNS[0]?.name ?? 'Bandera & Sol de Mayo'
+  );
   const [secondIphoneModel, setSecondIphoneModel] = useState('');
 
   useEffect(() => {
@@ -54,6 +57,7 @@ export function ContactSection({
     designName: selectedDesignName || undefined,
     iphoneModel,
     twoUnitsPromo,
+    secondDesignName: twoUnitsPromo ? secondDesignName : undefined,
     secondIphoneModel: twoUnitsPromo ? secondIphoneModel : undefined,
   });
 
@@ -161,27 +165,51 @@ export function ContactSection({
               </label>
 
               {twoUnitsPromo && (
-                <div>
-                  <label
-                    htmlFor="second-iphone-model-select"
-                    className="block text-xs font-semibold tracking-wide text-[#1C1F22]"
-                  >
-                    Segundo modelo de iPhone
-                  </label>
-                  <select
-                    id="second-iphone-model-select"
-                    value={secondIphoneModel}
-                    onChange={(e) => setSecondIphoneModel(e.target.value)}
-                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1C1F22]/15 bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#1C1F22] focus:border-[#8EC9E8] focus:outline-none focus:ring-2 focus:ring-[#8EC9E8]/50"
-                  >
-                    <option value="">Seleccioná tu modelo (opcional)</option>
-                    {IPHONE_MODELS.map((model) => (
-                      <option key={model} value={model}>
-                        {model}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <>
+                  <div>
+                    <label
+                      htmlFor="second-design-select"
+                      className="block text-xs font-semibold tracking-wide text-[#1C1F22]"
+                    >
+                      Segundo Diseño que te gustó
+                    </label>
+                    <select
+                      id="second-design-select"
+                      value={secondDesignName}
+                      onChange={(e) => setSecondDesignName(e.target.value)}
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1C1F22]/15 bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#1C1F22] focus:border-[#8EC9E8] focus:outline-none focus:ring-2 focus:ring-[#8EC9E8]/50"
+                    >
+                      {CASE_DESIGNS.map((design) => (
+                        <option key={design.id} value={design.name}>
+                          {design.name}
+                        </option>
+                      ))}
+                      <option value="Varios diseños">Quiero consultar por varios diseños</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="second-iphone-model-select"
+                      className="block text-xs font-semibold tracking-wide text-[#1C1F22]"
+                    >
+                      Segundo modelo de iPhone
+                    </label>
+                    <select
+                      id="second-iphone-model-select"
+                      value={secondIphoneModel}
+                      onChange={(e) => setSecondIphoneModel(e.target.value)}
+                      className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1C1F22]/15 bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#1C1F22] focus:border-[#8EC9E8] focus:outline-none focus:ring-2 focus:ring-[#8EC9E8]/50"
+                    >
+                      <option value="">Seleccioná tu modelo (opcional)</option>
+                      {IPHONE_MODELS.map((model) => (
+                        <option key={model} value={model}>
+                          {model}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
               )}
 
               <a
