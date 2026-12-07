@@ -46,7 +46,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'sol-nocturno-dorado',
-    name: 'Sol Nocturno Dorado',
+    name: 'Sol Dorado',
     collection: 'Identidad',
     finish: 'Negro mate aterciopelado',
     description:
@@ -68,7 +68,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'mapa-fileteado-blanco',
-    name: 'Mapa Fileteado Blanco',
+    name: 'Mapa Blanco',
     collection: 'Cultura',
     finish: 'Blanco mate con trazo dorado',
     description:
@@ -79,7 +79,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'mapa-fileteado-negro',
-    name: 'Mapa Fileteado Negro',
+    name: 'Mapa Negro',
     collection: 'Cultura',
     finish: 'Negro mate con trazo dorado',
     description:
@@ -90,7 +90,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'mate-y-franjas',
-    name: 'Mate & Franjas',
+    name: 'Mate Argentino',
     collection: 'Cultura',
     finish: 'Negro mate con franjas celestes',
     description:
@@ -101,7 +101,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'franja-central-sol',
-    name: 'Franja Central & Sol',
+    name: 'Bandera Argentina II',
     collection: 'Identidad',
     finish: 'Negro mate minimalista',
     description:
