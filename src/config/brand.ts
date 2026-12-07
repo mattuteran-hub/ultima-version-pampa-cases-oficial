@@ -33,6 +33,7 @@ export function buildWhatsAppHref(params?: {
   designName?: string;
   iphoneModel?: string;
   twoUnitsPromo?: boolean;
+  secondIphoneModel?: string;
 }): string {
   const parts: string[] = ['Hola Pampa Cases, quiero consultar por una funda para iPhone.'];
 
@@ -44,6 +45,9 @@ export function buildWhatsAppHref(params?: {
   }
   if (params?.twoUnitsPromo) {
     parts.push('También me interesa consultar por el descuento llevando dos unidades.');
+    if (params?.secondIphoneModel?.trim()) {
+      parts.push(`Segundo modelo de iPhone: ${params.secondIphoneModel.trim()}.`);
+    }
   }
   if (!params?.iphoneModel?.trim()) {
     parts.push('¿Me confirman qué modelos de iPhone tienen disponibles?');

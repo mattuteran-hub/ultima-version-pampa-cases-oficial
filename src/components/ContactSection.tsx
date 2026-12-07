@@ -42,6 +42,7 @@ export function ContactSection({
 }: ContactSectionProps) {
   const [iphoneModel, setIphoneModel] = useState('');
   const [twoUnitsPromo, setTwoUnitsPromo] = useState(false);
+  const [secondIphoneModel, setSecondIphoneModel] = useState('');
 
   useEffect(() => {
     if (!selectedDesignName && CASE_DESIGNS[0]) {
@@ -53,6 +54,7 @@ export function ContactSection({
     designName: selectedDesignName || undefined,
     iphoneModel,
     twoUnitsPromo,
+    secondIphoneModel: twoUnitsPromo ? secondIphoneModel : undefined,
   });
 
   return (
@@ -157,6 +159,30 @@ export function ContactSection({
                 />
                 <span>Consultar descuento llevando 2 unidades</span>
               </label>
+
+              {twoUnitsPromo && (
+                <div>
+                  <label
+                    htmlFor="second-iphone-model-select"
+                    className="block text-xs font-semibold tracking-wide text-[#1C1F22]"
+                  >
+                    Segundo modelo de iPhone
+                  </label>
+                  <select
+                    id="second-iphone-model-select"
+                    value={secondIphoneModel}
+                    onChange={(e) => setSecondIphoneModel(e.target.value)}
+                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-[#1C1F22]/15 bg-[#F7F4EE] px-3.5 py-2.5 text-sm text-[#1C1F22] focus:border-[#8EC9E8] focus:outline-none focus:ring-2 focus:ring-[#8EC9E8]/50"
+                  >
+                    <option value="">Seleccioná tu modelo (opcional)</option>
+                    {IPHONE_MODELS.map((model) => (
+                      <option key={model} value={model}>
+                        {model}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <a
                 href={whatsappHref}
