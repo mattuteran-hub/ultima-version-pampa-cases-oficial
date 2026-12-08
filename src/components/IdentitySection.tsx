@@ -73,7 +73,7 @@ export function IdentitySection() {
             <div>
               <p className="font-display text-base font-medium text-[#1C1F22]">Cercanía</p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#555B61]">
-                Pensadas para quienes viven entre Zona Oeste, Capital Federal y todo el país.
+                Nos encontramos en Zona Oeste, realizamos pedidos también para Capital Federal y todo Buenos Aires.
               </p>
             </div>
           </div>

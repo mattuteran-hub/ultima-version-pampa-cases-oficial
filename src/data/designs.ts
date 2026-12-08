@@ -154,6 +154,50 @@ export const CASE_DESIGNS: CaseDesign[] = [
     bgStyle: 'white-studio',
     isSample: false,
   },
+  {
+    id: 'obelisco-blanco',
+    name: 'Obelisco Blanco',
+    collection: 'Cultura',
+    finish: 'Blanco cálido con celeste y oro',
+    description:
+      'Ilustración del Obelisco porteño con franjas celestes en diagonal y el Sol de Mayo en relieve dorado.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_4qx6so4qx6so4qx6_769ce2d1.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'obelisco-nocturno',
+    name: 'Obelisco Nocturno',
+    collection: 'Cultura',
+    finish: 'Negro mate con celeste y oro',
+    description:
+      'Edición nocturna del Obelisco porteño con trazos celestes en diagonal y el Sol de Mayo dorado.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_koy7f0koy7f0koy7_f3d5f6fe.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'laureles-celeste',
+    name: 'Laureles Celeste',
+    collection: 'Cultura',
+    finish: 'Celeste mate con trazo blanco',
+    description:
+      'Pelota clásica rodeada de laureles en línea fina blanca sobre base celeste mate suave al tacto.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_ccqwqvccqwqvccqw_19f31d26.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
+  {
+    id: 'laureles-negro',
+    name: 'Laureles Negro',
+    collection: 'Cultura',
+    finish: 'Negro mate con trazo cálido',
+    description:
+      'Pelota clásica con laureles en blanco cálido sobre fondo negro mate aterciopelado.',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_shbnxbshbnxbshbn_eeeb91b8.jpg',
+    bgStyle: 'white-studio',
+    isSample: false,
+  },
 ];
 
 export const DESIGN_CATEGORIES: DesignCategory[] = [
