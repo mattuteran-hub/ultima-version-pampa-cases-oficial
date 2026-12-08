@@ -178,7 +178,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'laureles-celeste',
-    name: 'Laureles Celeste',
+    name: 'Fútbol Celeste',
     collection: 'Cultura',
     finish: 'Celeste mate con trazo blanco',
     description:
@@ -189,7 +189,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
   },
   {
     id: 'laureles-negro',
-    name: 'Laureles Negro',
+    name: 'Fútbol Sombra',
     collection: 'Cultura',
     finish: 'Negro mate con trazo cálido',
     description:
