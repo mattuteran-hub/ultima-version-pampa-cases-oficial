@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Eye, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Eye, X } from 'lucide-react';
 import {
   CASE_DESIGNS,
   CaseDesign,
@@ -12,14 +12,22 @@ interface CatalogSectionProps {
   onSelectDesignForInquiry: (designName: string) => void;
 }
 
+const INITIAL_VISIBLE_COUNT = 8;
+const LOAD_MORE_STEP = 4;
+
 export function CatalogSection({ onSelectDesignForInquiry }: CatalogSectionProps) {
   const [activeCategory, setActiveCategory] = useState<DesignCategory>('Todos');
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_VISIBLE_COUNT);
   const [inspectedDesign, setInspectedDesign] = useState<CaseDesign | null>(null);
 
-  const visibleDesigns =
+  const filteredDesigns =
     activeCategory === 'Todos'
       ? CASE_DESIGNS
       : CASE_DESIGNS.filter((item) => item.collection === activeCategory);
+
+  const visibleDesigns = filteredDesigns.slice(0, visibleCount);
+  const remainingCount = filteredDesigns.length - visibleDesigns.length;
+  const canCollapse = remainingCount === 0 && filteredDesigns.length > INITIAL_VISIBLE_COUNT;
 
   const handleInquiry = (designName: string) => {
     setInspectedDesign(null);
@@ -60,7 +68,10 @@ export function CatalogSection({ onSelectDesignForInquiry }: CatalogSectionProps
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    setVisibleCount(INITIAL_VISIBLE_COUNT);
+                  }}
                   className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1F22] sm:text-sm ${
                     isActive
                       ? 'bg-[#8EC9E8] text-[#14222B]'
@@ -128,6 +139,34 @@ export function CatalogSection({ onSelectDesignForInquiry }: CatalogSectionProps
             </article>
           ))}
         </div>
+
+        {/* Incremental Load More / Collapse Control (8 -> 12 -> 16 -> 8) */}
+        {(remainingCount > 0 || canCollapse) && (
+          <div className="mt-10 flex justify-center">
+            {remainingCount > 0 ? (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_STEP)}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#1C1F22]/15 bg-[#FAF8F4] px-6 py-3 text-sm font-semibold text-[#1C1F22] transition-colors duration-150 hover:border-[#8EC9E8] hover:bg-[#8EC9E8] hover:text-[#14222B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1F22]"
+              >
+                <span>Ver más Diseños</span>
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setVisibleCount(INITIAL_VISIBLE_COUNT);
+                  document.getElementById('disenos')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#1C1F22]/15 bg-[#FAF8F4] px-6 py-3 text-sm font-semibold text-[#1C1F22] transition-colors duration-150 hover:border-[#8EC9E8] hover:bg-[#8EC9E8] hover:text-[#14222B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1C1F22]"
+              >
+                <span>Ver Menos</span>
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Accessible Detail Preview Modal */}
