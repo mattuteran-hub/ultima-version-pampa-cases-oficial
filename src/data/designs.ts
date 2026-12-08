@@ -95,7 +95,7 @@ export const CASE_DESIGNS: CaseDesign[] = [
     finish: 'Negro mate con franjas celestes',
     description:
       'Ilustración lineal de mate y bombilla en dorado sobre base oscura, enmarcada por franjas celestes y blancas.',
-    imageSrc: '/assets/aistudio/Gemini_Generated_Image_xlcvtnxlcvtnxlcv_f08a31f1.jpg',
+    imageSrc: '/assets/aistudio/Gemini_Generated_Image_hcpb5bhcpb5bhcpb_fd31af7f.jpg',
     bgStyle: 'white-studio',
     isSample: false,
   },
